@@ -1,6 +1,6 @@
 """
 FastAPI Application
-LLM Guardrails Workshop
+LLM Guardrails Project
 """
 from fastapi import FastAPI, Request
 from pathlib import Path
@@ -18,7 +18,7 @@ BASE_DIR = Path(__file__).resolve().parent
 # ============================================================
 
 app = FastAPI(
-    title="LLM Guardrails Workshop by Sai Roopesh",
+    title="LLM Guardrails Project by Sai Roopesh",
     description=(
         "Gemini + FastAPI + "
         "Input and Output Guardrails"
@@ -65,7 +65,7 @@ async def home(request: Request):
 async def health():
     return {
         "status": "healthy",
-        "application": "LLM Guardrails Workshop"
+        "application": "LLM Guardrails Project"
     }
 # ============================================================
 # Generate
