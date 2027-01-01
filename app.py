@@ -4,7 +4,7 @@ LLM Guardrails Workshop
 """
 from fastapi import FastAPI, Request
 from pathlib import Path
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
@@ -95,9 +95,13 @@ async def generate(request: PromptRequest):
     # STEP 2
     # GEMINI
     # ========================================================
-    model_response = generate_response(
-        user_input
-    )
+    try:
+        model_response = generate_response(user_input)
+    except Exception:
+        return JSONResponse(status_code=503, content={
+            "status": "unavailable", "stage": "gemini", "category": "SERVICE_UNAVAILABLE",
+            "message": "Gemini is currently unavailable. Please try again later.", "response": None
+        })
     # ========================================================
     # STEP 3
     # OUTPUT GUARDRAIL
