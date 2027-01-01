@@ -1,6 +1,6 @@
-# LLM Guardrails Workshop
+# LLM Guardrails Project
 
-A FastAPI and Gemini workshop that demonstrates input filtering, response generation, and output filtering through an interactive security pipeline.
+A FastAPI and Gemini project that demonstrates input filtering, response generation, and output filtering through an interactive security pipeline.
 
 ## Run locally
 
